@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaker021 Mart - সবার বাজার</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;margin:0}
+.header{background:#ff5722;color:white;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.nav{display:flex;justify-content:center;gap:10px;padding:10px}
+.nav button{padding:10px 15px;border:none;border-radius:20px;background:white;cursor:pointer}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:white;border-radius:10px;padding:10px;text-align:center}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+.price{color:#ff5722;font-weight:bold;font-size:18px}
+.buy{background:#ff5722;color:white;border:none;padding:8px 15px;border-radius:20px;width:100%}
+.form{background:white;margin:10px;padding:15px;border-radius:10px}
+.form input{width:95%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="header">🛒 Zaker021 Mart - সবার বাজার</div>
+<div class="nav">
+<button onclick="show('home')">🏠 হোম</button>
+<button onclick="show('seller')">🏪 ব্যবসায়ী লগইন</button>
+<button onclick="show('upload')">➕ প্রোডাক্ট দিন</button>
+<button onclick="show('cart')">🛒 কার্ট (<span id="count">0</span>)</button>
+</div>
+
+<div id="home">
+<div class="products" id="list"></div>
+</div>
+
+<div id="seller" style="display:none">
+<div class="form"><h3>ব্যবসায়ী লগইন</h3>
+<input placeholder="আপনার নাম"><input placeholder="মোবাইল নাম্বার"><input placeholder="পাসওয়ার্ড" type="password">
+<button class="buy" onclick="alert('লগইন সফল! এখন প্রোডাক্ট দিন')">লগইন করুন</button></div>
+</div>
+
+<div id="upload" style="display:none">
+<div class="form"><h3>নতুন প্রোডাক্ট আপলোড করুন</h3>
+<input id="pname" placeholder="প্রোডাক্টের নাম - যেমন: লায়ন কিং চকলেট">
+<input id="pprice" placeholder="দাম - যেমন: 380" type="number">
+<input id="pimg" placeholder="ছবির লিংক দিন">
+<button class="buy" onclick="addProduct()">প্রোডাক্ট যোগ করুন</button></div>
+</div>
+
+<div id="cart" style="display:none"><div class="form"><h3>আপনার কার্ট</h3><p id="cartList">এখনো কিছু নাই</p><button class="buy">ক্যাশ অন ডেলিভারি দিয়ে অর্ডার করুন</button></div></div>
+
+<script>
+let products=[
+{name:"লায়ন কিং চকলেট",price:380,img:"https://via.placeholder.com/300x200?text=Chocolate"},
+{name:"১ তলা বাড়ির ডিজাইন বই",price:500,img:"https://via.placeholder.com/300x200?text=House+Design"},
+];
+let cart=0;
+function render(){
+let h="";
+products.forEach(p=>{
+h+=`<div class="card"><img src="${p.img}"><h4>${p.name}</h4><div class="price">৳${p.price}</div><br><button class="buy" onclick="buy('${p.name}')">কিনুন</button></div>`;
+});
+document.getElementById("list").innerHTML=h;
+}
+function buy(n){cart++;document.getElementById("count").innerText=cart;document.getElementById("cartList").innerText=n+" - কার্টে যোগ হইছে";alert(n+" কার্টে যোগ হইছে!");}
+function addProduct(){
+let n=document.getElementById("pname").value;
+let pr=document.getElementById("pprice").value;
+let im=document.getElementById("pimg").value || "https://via.placeholder.com/300x200?text=New";
+if(!n||!pr){alert("নাম আর দাম দেন ভাই");return;}
+products.push({name:n,price:pr,img:im});render();show('home');alert("প্রোডাক্ট যোগ হইছে!");
+}
+function show(id){['home','seller','upload','cart'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';}
+render();
+</script>
+</body>
+</html>
