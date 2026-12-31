@@ -76,8 +76,41 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
 </div>
 <div class="box" id="gopalpur"><h2>📍 গোপালপুরের বিজ্ঞাপন</h2><p class="empty">এই এলাকায় এখনো কোনো বিজ্ঞাপন নাই।<br>আপনার দোকানের বিজ্ঞাপনটাই প্রথম হোক ❤️</p></div>
 <div class="box" id="dhaka-div"><h2>📍 ঢাকা বিভাগ</h2><p class="districts">ঢাকা, গাজীপুর, নারায়ণগঞ্জ, টাঙ্গাইল, কিশোরগঞ্জ, মানিকগঞ্জ, মুন্সীগঞ্জ, নরসিংদী, ফরিদপুর, গোপালগঞ্জ, মাদারীপুর, রাজবাড়ী, শরীয়তপুর</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
-<div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
-<div class="box" id="khulna"><h2>📍 খুলনা বিভাগ</h2><p class="districts">খুলনা, যশোর, কুষ্টিয়া, মাগুরা, নড়াইল, চুয়াডাঙ্গা, ঝিনাইদহ, বাগেরহাট, সাতক্ষীরা, মেহেরপুর</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
+ <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
+<div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
+  <span style="background:#f5a623;color:#fff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:bold;">📌 নমুনা বিজ্ঞাপন</span>
+  <img src="mama-cha.jpg" alt="মামার চায়ের দোকান" style="width:100%;max-width:500px;border-radius:14px;margin-top:14px;">
+  <h3 style="margin:12px 0 6px;">☕ মামার চায়ের দোকান</h3>
+  <p style="margin:4px 0;">গরম চা মাত্র <b>১০ টাকা</b> | আড্ডা • চা • ভালোবাসা</p>
+  <p style="margin:4px 0;">📍 সাচার বাজার, কচুয়া, চাঁদপুর, চট্টগ্রাম বিভাগ</p>
+  <p style="background:#eaffea;padding:10px;border-radius:10px;font-size:14px;">
+    🛡️ Zaker021 Mart এর মাধ্যমে অর্ডার করুন<br>
+    পণ্য হাতে পাওয়ার পর টাকা ছাড়া হইবো | কমিশন মাত্র ২%
+  </p>
+  <button onclick="orderNow()" style="width:100%;background:#ff6a00;color:#fff;padding:15px;border:0;border-radius:30px;font-size:18px;font-weight:bold;margin-top:8px;">🛒 অর্ডার করুন</button>
+  <div style="background:#f0fff4;border:2px solid #00a651;border-radius:14px;padding:14px;margin-top:16px;">
+    <p style="margin:0 0 8px;"><b>পণ্য হাতে পাইছেন?</b></p>
+    <input id="orderNo" placeholder="অর্ডার নম্বর লিখুন, যেমন ZM-1234" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box;">
+    <button onclick="confirmDelivery()" style="width:100%;background:#00a651;color:#fff;padding:14px;border:0;border-radius:30px;font-size:17px;font-weight:bold;margin-top:10px;">✅ আমি পণ্য হাতে পাইছি</button>
+    <p style="font-size:13px;margin:8px 0 0;">বাটনে চাপ দিলেই দোকানদারের টাকা ছাড়া হইবো</p>
+  </div>
+</div>
+</div>
+<script>
+const myNumber = '8801713963024';
+function orderNow(){
+  let no = 'ZM-' + Math.floor(1000 + Math.random()*9000);
+  let msg = '🛒 নতুন অর্ডার%0Aঅর্ডার নম্বর: ' + no + '%0Aদোকান: মামার চায়ের দোকান%0Aপণ্য: গরম চা%0Aদাম: ১০ টাকা' + '%0Aঠিকানা: সাচার বাজার, কচুয়া, চাঁদপুর' + '%0Aআমি অর্ডার কনফার্ম করতে চাই';
+  window.open('https://wa.me/' + myNumber + '?text=' + msg);
+}
+function confirmDelivery(){
+  let no = document.getElementById('orderNo').value;
+  if(!no){ alert('আগে অর্ডার নম্বর লিখেন'); return; }
+  let msg = '✅ ডেলিভারি কনফার্ম%0Aঅর্ডার নম্বর: ' + no + '%0Aআমি পণ্য হাতে পাইছি, দোকানদারের টাকা ছাইড়া দেন';
+  window.open('https://wa.me/' + myNumber + '?text=' + msg);
+}
+</script>
+<div class="box" id="khulna"><h2>📍 খুলনা বিভাগ</h2><p class="districts">খুলনা, যশোর, সাতক্ষীরা, বাগেরহাট, নড়াইল, মাগুরা, ঝিনাইদহ, কুষ্টিয়া, চুয়াডাঙ্গা, মেহেরপুর</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই। আপনার ব্যবসার বিজ্ঞাপন সবার আগে দিতে WhatsApp এ মেসেজ দেন।</p></div>                                                                                                                                                                                                                                                                                                                                                                   
 <div class="box" id="rajshahi"><h2>📍 রাজশাহী বিভাগ</h2><p class="districts">রাজশাহী, বগুড়া, পাবনা, সিরাজগঞ্জ, নাটোর, জয়পুরহাট, চাঁপাইনবাবগঞ্জ, নওগাঁ</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
 <div class="box" id="barishal"><h2>📍 বরিশাল বিভাগ</h2><p class="districts">বরিশাল, পটুয়াখালী, ভোলা, পিরোজপুর, বরগুনা, ঝালকাঠি</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
 <div class="box" id="sylhet"><h2>📍 সিলেট বিভাগ</h2><p class="districts">সিলেট, মৌলভীবাজার, হবিগঞ্জ, সুনামগঞ্জ</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
