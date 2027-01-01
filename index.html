@@ -301,7 +301,7 @@ let boxes=[...new Set(ups.map(e=>e.closest('.box')).filter(Boolean))];
 if(!boxes.length)return;
 let holder=document.createElement('div');holder.className='box';
 holder.innerHTML='<h2>📍 জেলা বেছে নিন</h2><p>জেলায় ক্লিক করলেই উপজেলা খুলবো</p>';
-boxes[0].before(holder);
+document.querySelector('#dhaka-div .districts').remove();document.getElementById('dhaka-div').appendChild(holder);
 boxes.forEach(b=>{
 let title=(b.querySelector('h2,h3')||{}).textContent||'জেলা';
 let btn=document.createElement('button');btn.textContent=title.trim();
