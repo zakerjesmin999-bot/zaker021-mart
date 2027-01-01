@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html>f
 <html lang="bn">
 <head>
  <meta name="google-site-verification" content="MZLEWdXQQnHSjaEBwhk2QxLAuNcSK807-r5bGmWTXZ4" />
@@ -76,6 +76,7 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
 <div class="box" id="gopalpur"><h2>📍 গোপালপুরের বিজ্ঞাপন</h2><p class="empty">এই এলাকায় এখনো কোনো বিজ্ঞাপন নাই।<br>আপনার দোকানের বিজ্ঞাপনটাই প্রথম হোক ❤️</p></div>
 <div class="box" id="dhaka-div"><h2>📍 ঢাকা বিভাগ</h2><p class="districts">ঢাকা, গাজীপুর, নারায়ণগঞ্জ, টাঙ্গাইল, কিশোরগঞ্জ, মানিকগঞ্জ, মুন্সীগঞ্জ, নরসিংদী, ফরিদপুর, গোপালগঞ্জ, মাদারীপুর, রাজবাড়ী, শরীয়তপুর</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
  <div class="box" id="tangail"><h2>📍 ঢাকা বিভাগ → টাঙ্গাইল জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করেন:</p><div id="tangailUpazila"></div><div id="tangailUnion" style="margin-top:12px"></div></div>
+ <div class="box" id="narayanganj"><h2>📍 ঢাকা বিভাগ → নারায়ণগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="narayanganjUpazila"></div><div id="narayanganjUnion"></div></div>
 <script>
 const tangailData={
 "টাঙ্গাইল সদর":["টাঙ্গাইল পৌরসভা","বাঘিল","দাইন্যা","গালা","ঘারিন্দা","হুগড়া","করটিয়া","কাতুলী","কাকুয়া","মগড়া","মাহমুদনগর","পোড়াবাড়ী","ছিলিমপুর"],
@@ -89,27 +90,34 @@ const tangailData={
 "গোপালপুর":["গোপালপুর পৌরসভা","আলমনগর","ঝাওয়াইল","ধোপাকান্দি","নগদা শিমলা","মির্জাপুর","হাদিরা","হেমনগর"],
 "দেলদুয়ার":["দেলদুয়ার সদর","আটিয়া","এলাসিন","ডুবাইল","দেউলী","দেলদুয়ার","পাথরাইল","ফাজিলহাটী","লাউহাটী"],
 "ভূঞাপুর":["ভূঞাপুর পৌরসভা","অর্জুনা","অলোয়া","গাবসারা","গোবিন্দাসী","নিকরাইল","ফলদা"],
-"ধনবাড়ী":["ধনবাড়ী পৌরসভা","বানিয়াজান","বীরতারা","বলিভদ্র","ধোপাখালী","যদুনাথপুর","মুশুদ্দী","পাইস্কা"]
+"ধনবাড়ী":["ধনবাড়ী পৌরসভা","বানিয়াজান","বীরতারা","বলিভদ্র","ধোপাখালী","যদুনাথপুর","মুশুদ্দী","পাইস্কা"]};const narayanganjData={"নারায়ণগঞ্জ সদর":["নারায়ণগঞ্জ সিটি কর্পোরেশন","আলীরটেক","বক্তাবলী","এনায়েতনগর","ফতুল্লা","গোগনগর","কাশিপুর","কুতুবপুর"],
+"বন্দর":["কদম রসুল পৌরসভা","বন্দর","ধামগড়","কলাগাছিয়া","মদনপুর","মুছাপুর"],
+"রূপগঞ্জ":["কাঞ্চন পৌরসভা","তারাব পৌরসভা","ভোলাব","ভুলতা","দাউদপুর","গোলাকান্দাইল","কায়েতপাড়া","মুড়াপাড়া","রূপগঞ্জ"],
+"সোনারগাঁও":["সোনারগাঁও পৌরসভা","আমিনপুর","বারদী","বৈদ্যেরবাজার","জামপুর","কাঁচপুর","মোগরাপাড়া","নোয়াগাঁও","পিরোজপুর","সাদিপুর","শম্ভুপুরা","সনমান্দি"],
+"আড়াইহাজার":["আড়াইহাজার পৌরসভা","গোপালদী পৌরসভা","সাতগ্রাম","দুপ্তারা","ফতেপুর","বিশনন্দী","মাহমুদপুর","হাইজাদী","উচিৎপুরা","খাদকান্দা","কালাপাহাড়িয়া","ব্রাহ্মন্দী"]
 };
-const upDiv=document.getElementById('tangailUpazila');
-Object.keys(tangailData).forEach(function(up){
+function makeDistrict(data,district,upId,unionId){
+ const upDiv=document.getElementById(upId);
+ Object.keys(data).forEach(function(up){
   let b=document.createElement('button');
   b.textContent=up;
   b.style.cssText='margin:4px;padding:10px 14px;border:0;border-radius:20px;background:#00a651;color:#fff;font-weight:bold;cursor:pointer';
-  b.onclick=function(){ showUnion(up); };
+  b.onclick=function(){ showUnion(up,data,district,unionId); };
   upDiv.appendChild(b);
-});
-function showUnion(up){
-  let html='<h3>'+up+' উপজেলার ইউনিয়নসমূহ</h3>';
-  tangailData[up].forEach(function(un){
-    html+='<button onclick="unionClick(\''+up+'\',\''+un+'\')" style="margin:4px;padding:9px 13px;border:2px solid #00a651;border-radius:20px;background:#fff;color:#00a651;font-weight:bold;cursor:pointer">'+un+'</button>';
-  });
-  document.getElementById('tangailUnion').innerHTML=html;
+ });
 }
-function unionClick(up,un){
-  document.getElementById('tangailUnion').innerHTML='<h3>📍 '+un+' ইউনিয়ন, '+up+', টাঙ্গাইল</h3><p class="empty">এই ইউনিয়নে এখনো কোনো বিজ্ঞাপন নাই। আপনার ব্যবসার বিজ্ঞাপন সবার আগে দিতে WhatsApp এ মেসেজ দেন।</p><a href="https://wa.me/8801713963024?text='+encodeURIComponent('আসসালামু আলাইকুম, আমি '+un+' ইউনিয়ন, '+up+', টাঙ্গাইল থেকে বিজ্ঞাপন দিতে চাই')+'" style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold">💬 WhatsApp এ বিজ্ঞাপন দেন</a><br><br><button onclick="showUnion(\''+up+'\')" style="padding:9px 16px;border:0;border-radius:20px;background:#333;color:#fff;cursor:pointer">⬅️ সব ইউনিয়নে ফিরে যান</button>';
+function showUnion(up,data,district,unionId){
+ let html='<h3>'+up+' উপজেলার ইউনিয়নসমূহ</h3>';
+ data[up].forEach(function(un){
+  html+='<button onclick="unionClick(\''+up+'\',\''+un+'\',\''+district+'\',\''+unionId+'\')" style="margin:4px;padding:9px 13px;border:2px solid #00a651;border-radius:20px;background:#fff;color:#087f3f;font-weight:bold;cursor:pointer">'+un+'</button>';
+ });
+ document.getElementById(unionId).innerHTML=html;
 }
-</script>
+function unionClick(up,un,district,unionId){
+ document.getElementById(unionId).innerHTML='<h3>📍 '+un+' ইউনিয়ন, '+up+', '+district+'</h3><p class="empty">এই ইউনিয়নে এখনো কোনো বিজ্ঞাপন নাই</p>';
+}
+makeDistrict(tangailData,'টাঙ্গাইল','tangailUpazila','tangailUnion');
+makeDistrict(narayanganjData,'নারায়ণগঞ্জ','narayanganjUpazila','narayanganjUnion');</script>
  <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
 <div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
   <span style="background:#f5a623;color:#fff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:bold;">📌 নমুনা বিজ্ঞাপন</span>
