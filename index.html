@@ -86,6 +86,7 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
  <div class="box" id="narsingdi"><h2>📍 ঢাকা বিভাগ → নরসিংদী জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="narsingdiUpazila"></div><div id="narsingdiUnion"></div></div>
  <div class="box" id="gopalganj"><h2>📍 ঢাকা বিভাগ → গোপালগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="gopalganjUpazila"></div><div id="gopalganjUnion"></div></div>
  <div class="box" id="shariatpur"><h2>📍 ঢাকা বিভাগ → শরীয়তপুর জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="shariatpurUpazila"></div><div id="shariatpurUnion"></div></div>
+ <div class="box" id="madaripur"><h2>📍 ঢাকা বিভাগ → মাদারীপুর জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="madaripurUpazila"></div><div id="madaripurUnion"></div></div>
 <script>
 const tangailData={
 "টাঙ্গাইল সদর":["টাঙ্গাইল পৌরসভা","বাঘিল","দাইন্যা","গালা","ঘারিন্দা","হুগড়া","করটিয়া","কাতুলী","কাকুয়া","মগড়া","মাহমুদনগর","পোড়াবাড়ী","ছিলিমপুর"],
@@ -169,6 +170,12 @@ const manikganjData={
 "ভেদরগঞ্জ":["ভেদরগঞ্জ পৌরসভা","আরশিনগর","চরকুমারিয়া","চরসেনসাস","ছয়গাঁও","দক্ষিণ তারাবুনিয়া","কাচিকাটা","মহিষার","নারায়ণপুর","রামভদ্রপুর","তারাবুনিয়া"],
 "গোসাইরহাট":["গোসাইরহাট পৌরসভা","আলাওলপুর","গোসাইরহাট","ইদিলপুর","কুচাইপট্টি","কোদালপুর","নাগেরপাড়া","সামন্তসার"],
 "সখিপুর":["সখিপুর সদর","আরশিনগর","চরভাগা","দক্ষিণ তারাবুনিয়া","ডিএমখালি","কাচিকাটা","উত্তর তারাবুনিয়া"]
+};const madaripurData={
+"মাদারীপুর সদর":["মাদারীপুর পৌরসভা","বাহাদুরপুর","ছিলারচর","দুধখালি","ঘটমাঝি","ঝাউদি","কালিকাপুর","কেন্দুয়া","খোয়াজপুর","কুনিয়া","মস্তফাপুর","পাঁচখোলা","পেয়ারপুর","রাস্তি","শিরখাড়া"],
+"রাজৈর":["রাজৈর পৌরসভা","আমগ্রাম","বাজিতপুর","বদরপাশা","হরিদাসদী-মহেন্দ্রদী","ইশিবপুর","কদমবাড়ি","খালিয়া","পাইকপাড়া","রাজৈর","টেকেরহাট"],
+"কালকিনি":["কালকিনি পৌরসভা","আলীনগর","বাঁশগাড়ী","চরদৌলতখান","এনায়েতনগর","গোপালপুর","কাজীবাকাই","কয়ারিয়া","লক্ষ্মীপুর","নবগ্রাম","রমজানপুর","সাহেবরামপুর","শিকারমঙ্গল"],
+"শিবচর":["শিবচর পৌরসভা","বহেরাতলা উত্তর","বহেরাতলা দক্ষিণ","বন্দরখোলা","চরজানাজাত","দত্তপাড়া","দ্বিতীয়াখণ্ড","কাঁঠালবাড়ি","কুতুবপুর","মাদবরেরচর","নিলখী","পাঁচ্চর","সন্যাসীরচর","শিবচর","শিরুয়াইল","উমেদপুর","ভদ্রাসন"],
+"ডাসার":["ডাসার সদর","বালিগ্রাম","গোপালপুর","কাজীবাকাই","নবগ্রাম"]
 };;function makeDistrict(data,district,upId,unionId){
  const upDiv=document.getElementById(upId);
  Object.keys(data).forEach(function(up){
@@ -192,7 +199,7 @@ function unionClick(up,un,district,unionId){
 makeDistrict(tangailData,'টাঙ্গাইল','tangailUpazila','tangailUnion');
 makeDistrict(narayanganjData,'নারায়ণগঞ্জ','narayanganjUpazila','narayanganjUnion');
 makeDistrict(munshiganjData,'মুন্সীগঞ্জ','munshiganjUpazila','munshiganjUnion');
- makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');makeDistrict(dhakaData,'ঢাকা','dhakaUpazila','dhakaUnion');makeDistrict(gazipurData,'গাজীপুর','gazipurUpazila','gazipurUnion');makeDistrict(narsingdiData,'নরসিংদী','narsingdiUpazila','narsingdiUnion');makeDistrict(gopalganjData,'গোপালগঞ্জ','gopalganjUpazila','gopalganjUnion');makeDistrict(shariatpurData,'শরীয়তপুর','shariatpurUpazila','shariatpurUnion');
+ makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');makeDistrict(dhakaData,'ঢাকা','dhakaUpazila','dhakaUnion');makeDistrict(gazipurData,'গাজীপুর','gazipurUpazila','gazipurUnion');makeDistrict(narsingdiData,'নরসিংদী','narsingdiUpazila','narsingdiUnion');makeDistrict(gopalganjData,'গোপালগঞ্জ','gopalganjUpazila','gopalganjUnion');makeDistrict(shariatpurData,'শরীয়তপুর','shariatpurUpazila','shariatpurUnion');makeDistrict(madaripurData,'মাদারীপুর','madaripurUpazila','madaripurUnion');
 </script>
  <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
 <div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
