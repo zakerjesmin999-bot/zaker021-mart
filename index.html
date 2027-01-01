@@ -81,6 +81,7 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
  <div class="box" id="manikganj"><h2>📍 ঢাকা বিভাগ → মানিকগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="manikganjUpazila"></div><div id="manikganjUnion"></div></div>
  <div class="box" id="rajbari"><h2>📍 ঢাকা বিভাগ → রাজবাড়ী জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="rajbariUpazila"></div><div id="rajbariUnion"></div></div>
  <div class="box" id="faridpur"><h2>📍 ঢাকা বিভাগ → ফরিদপুর জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="faridpurUpazila"></div><div id="faridpurUnion"></div></div>
+ <div class="box" id="dhaka"><h2>📍 ঢাকা বিভাগ → ঢাকা জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="dhakaUpazila"></div><div id="dhakaUnion"></div></div>
 <script>
 const tangailData={
 "টাঙ্গাইল সদর":["টাঙ্গাইল পৌরসভা","বাঘিল","দাইন্যা","গালা","ঘারিন্দা","হুগড়া","করটিয়া","কাতুলী","কাকুয়া","মগড়া","মাহমুদনগর","পোড়াবাড়ী","ছিলিমপুর"],
@@ -131,6 +132,12 @@ const manikganjData={
 "নগরকান্দা":["নগরকান্দা পৌরসভা","চর যশোরদী","ডাঙ্গী","কাইচাইল","কোদালিয়া শহীদনগর","লস্করদিয়া","ফুলসুতি","পুরাপাড়া","তালমা"],
 "সদরপুর":["সদরপুর সদর","আকোটেরচর","ভাষানচর","চর মানাইর","চর নাসিরপুর","ঢেউখালী","কৃষ্ণপুর","নারিকেলবাড়িয়া","সদরপুর","চর বিষ্ণুপুর"],
 "সালথা":["সালথা সদর","আটঘর","বল্লভদী","গট্টি","যদুনন্দী","মাঝারদিয়া","রামকান্তপুর","সোনাপুর","ভাওয়াল"]
+};const dhakaData={
+"সাভার":["সাভার পৌরসভা","আমিনবাজার","আশুলিয়া","বনগাঁও","বিরুলিয়া","ধামসোনা","কাউন্দিয়া","পাথালিয়া","সাভার","শিমুলিয়া","তেঁতুলঝোড়া","ভাকুর্তা","ইয়ারপুর"],
+"ধামরাই":["ধামরাই পৌরসভা","আমতা","বাইশাকান্দা","বালিয়া","ভাড়ারিয়া","চৌহাট","ধামরাই","গাঙ্গুটিয়া","যাদবপুর","কুল্লা","কুশুরা","নান্নার","রোয়াইল","সানোড়া","সোমভাগ","সুয়াপুর","সূতিপাড়া"],
+"কেরানীগঞ্জ":["কেরানীগঞ্জ সদর","আগানগর","বাস্তা","হযরতপুর","কালিন্দী","কলাতিয়া","কোন্ডা","রুহিতপুর","শাক্তা","শুভাঢ্যা","তারানগর","তেঘরিয়া","জিনজিরা"],
+"নবাবগঞ্জ":["নবাবগঞ্জ সদর","আগলা","বক্সনগর","বান্দুরা","বারুয়াখালী","চূড়াইন","গালিমপুর","জয়কৃষ্ণপুর","কৈলাইল","কলাকোপা","নয়নশ্রী","শিকারীপাড়া","শোল্লা","যন্ত্রাইল"],
+"দোহার":["দোহার পৌরসভা","বিলাসপুর","কুসুমহাটি","মহম্মদপুর","মুকসুদপুর","নারিশা","নয়াবাড়ি","রাইপাড়া","সুতারপাড়া"]
 };function makeDistrict(data,district,upId,unionId){
  const upDiv=document.getElementById(upId);
  Object.keys(data).forEach(function(up){
@@ -154,7 +161,7 @@ function unionClick(up,un,district,unionId){
 makeDistrict(tangailData,'টাঙ্গাইল','tangailUpazila','tangailUnion');
 makeDistrict(narayanganjData,'নারায়ণগঞ্জ','narayanganjUpazila','narayanganjUnion');
 makeDistrict(munshiganjData,'মুন্সীগঞ্জ','munshiganjUpazila','munshiganjUnion');
- makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');
+ makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');makeDistrict(dhakaData,'ঢাকা','dhakaUpazila','dhakaUnion');
 </script>
  <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
 <div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
