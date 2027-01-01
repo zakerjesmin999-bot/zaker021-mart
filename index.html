@@ -176,6 +176,20 @@ const manikganjData={
 "কালকিনি":["কালকিনি পৌরসভা","আলীনগর","বাঁশগাড়ী","চরদৌলতখান","এনায়েতনগর","গোপালপুর","কাজীবাকাই","কয়ারিয়া","লক্ষ্মীপুর","নবগ্রাম","রমজানপুর","সাহেবরামপুর","শিকারমঙ্গল"],
 "শিবচর":["শিবচর পৌরসভা","বহেরাতলা উত্তর","বহেরাতলা দক্ষিণ","বন্দরখোলা","চরজানাজাত","দত্তপাড়া","দ্বিতীয়াখণ্ড","কাঁঠালবাড়ি","কুতুবপুর","মাদবরেরচর","নিলখী","পাঁচ্চর","সন্যাসীরচর","শিবচর","শিরুয়াইল","উমেদপুর","ভদ্রাসন"],
 "ডাসার":["ডাসার সদর","বালিগ্রাম","গোপালপুর","কাজীবাকাই","নবগ্রাম"]
+};const kishoreganjData={
+"কিশোরগঞ্জ সদর":["কিশোরগঞ্জ পৌরসভা","রশিদাবাদ","লতিবাবাদ","মাইজখাপন","মহিনন্দ","যশোদল","বৌলাই","বিন্নাটি","মারিয়া","চৌদ্দশত","কর্শাকড়িয়াইল","দানাপাটুলী"],
+"হোসেনপুর":["হোসেনপুর পৌরসভা","আড়াইবাড়িয়া","গোবিন্দপুর","জিনারী","পুমদী","শাহেদল","সিধলা"],
+"করিমগঞ্জ":["করিমগঞ্জ পৌরসভা","কাদিরজঙ্গল","গুজাদিয়া","কিরাটন","বারঘরিয়া","নিয়ামতপুর","দেহুন্দা","সুতারপাড়া","গুনধর","জয়কা","জাফরাবাদ","নোয়াবাদ"],
+"তাড়াইল":["তালজাঙ্গা","রাউতি","ধলা","জাওয়ার","দামিহা","দিগদাইড়","তাড়াইল-সাচাইল"],
+"পাকুন্দিয়া":["পাকুন্দিয়া পৌরসভা","বুরুদিয়া","চরফরাদী","এগারসিন্দুর","হোসেন্দী","জাঙ্গালিয়া","নারান্দী","পাকুন্দিয়া","পাটুয়াভাঙ্গা","সুখিয়া"],
+"কটিয়াদী":["কটিয়াদী পৌরসভা","বনগ্রাম","সহশ্রাম ধুলদিয়া","করগাঁও","চান্দপুর","মুমুরদিয়া","আচমিতা","মসূয়া","লোহাজুরী","জালালপুর"],
+"বাজিতপুর":["বাজিতপুর পৌরসভা","মাইজচর","দিলালপুর","গাজীরচর","হুমায়ুনপুর","দিঘীরপাড়","হালিমপুর","সরারচর","বলিয়ার্দী","হিলচিয়া","কৈলাগ","পিরিজপুর"],
+"কুলিয়ারচর":["কুলিয়ারচর পৌরসভা","উছমানপুর","রামদী","গোবরিয়া আব্দুল্লাহপুর","সালুয়া","ছয়সূতি","ফরিদপুর"],
+"ভৈরব":["ভৈরব পৌরসভা","আগানগর","কালিকাপ্রসাদ","গজারিয়া","শিবপুর","শিমুলকান্দি","শ্রীনগর","সাদেকপুর"],
+"নিকলী":["নিকলী","দামপাড়া","কারপাশা","সিংপুর","জারইতলা","গুরাই","ছাতিরচর"],
+"ইটনা":["রায়টুটি","ধনপুর","মৃগা","ইটনা","বড়িবাড়ী","বাদলা","এলংজুড়ি","জয়সিদ্ধি","চৌগাংগা"],
+"মিঠামইন":["গোপদিঘী","মিঠামইন","ঘাগড়া","ঢাকী","কেওয়ারজোড়","কাটখাল","বৈরাটি"],
+"অষ্টগ্রাম":["আদমপুর","অষ্টগ্রাম","বাংগালপাড়া","দেওঘর","কলমা","কাস্তুল","খয়েরপুর-আব্দুল্লাপুর","পূর্ব অষ্টগ্রাম"]
 };;function makeDistrict(data,district,upId,unionId){
  const upDiv=document.getElementById(upId);
  Object.keys(data).forEach(function(up){
@@ -199,7 +213,7 @@ function unionClick(up,un,district,unionId){
 makeDistrict(tangailData,'টাঙ্গাইল','tangailUpazila','tangailUnion');
 makeDistrict(narayanganjData,'নারায়ণগঞ্জ','narayanganjUpazila','narayanganjUnion');
 makeDistrict(munshiganjData,'মুন্সীগঞ্জ','munshiganjUpazila','munshiganjUnion');
- makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');makeDistrict(dhakaData,'ঢাকা','dhakaUpazila','dhakaUnion');makeDistrict(gazipurData,'গাজীপুর','gazipurUpazila','gazipurUnion');makeDistrict(narsingdiData,'নরসিংদী','narsingdiUpazila','narsingdiUnion');makeDistrict(gopalganjData,'গোপালগঞ্জ','gopalganjUpazila','gopalganjUnion');makeDistrict(shariatpurData,'শরীয়তপুর','shariatpurUpazila','shariatpurUnion');makeDistrict(madaripurData,'মাদারীপুর','madaripurUpazila','madaripurUnion');
+ makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');makeDistrict(rajbariData,'রাজবাড়ী','rajbariUpazila','rajbariUnion');makeDistrict(faridpurData,'ফরিদপুর','faridpurUpazila','faridpurUnion');makeDistrict(dhakaData,'ঢাকা','dhakaUpazila','dhakaUnion');makeDistrict(gazipurData,'গাজীপুর','gazipurUpazila','gazipurUnion');makeDistrict(narsingdiData,'নরসিংদী','narsingdiUpazila','narsingdiUnion');makeDistrict(gopalganjData,'গোপালগঞ্জ','gopalganjUpazila','gopalganjUnion');makeDistrict(shariatpurData,'শরীয়তপুর','shariatpurUpazila','shariatpurUnion');makeDistrict(madaripurData,'মাদারীপুর','madaripurUpazila','madaripurUnion');makeDistrict(kishoreganjData,'কিশোরগঞ্জ','kishoreganjUpazila','kishoreganjUnion');
 </script>
  <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
 <div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
