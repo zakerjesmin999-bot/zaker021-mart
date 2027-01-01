@@ -73,7 +73,6 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
 <a class="order" href="https://wa.me/8801713963024?text=আসসালামু%20আলাইকুম%20জাকির%20ভাই%2C%20আমি%20আমার%20ব্যবসার%20বিজ্ঞাপন%20Zaker021%20Mart%20এ%20দিতে%20চাই।">🛒 Order Now</a>
 </div>
 </div>
-<div class="box" id="gopalpur"><h2>📍 গোপালপুরের বিজ্ঞাপন</h2><p class="empty">এই এলাকায় এখনো কোনো বিজ্ঞাপন নাই।<br>আপনার দোকানের বিজ্ঞাপনটাই প্রথম হোক ❤️</p></div>
 <div class="box" id="dhaka-div"><h2>📍 ঢাকা বিভাগ</h2><p class="districts">ঢাকা, গাজীপুর, নারায়ণগঞ্জ, টাঙ্গাইল, কিশোরগঞ্জ, মানিকগঞ্জ, মুন্সীগঞ্জ, নরসিংদী, ফরিদপুর, গোপালগঞ্জ, মাদারীপুর, রাজবাড়ী, শরীয়তপুর</p><p class="empty">এই বিভাগে এখনো কোনো বিজ্ঞাপন নাই ❤️</p></div>
  <div class="box" id="tangail"><h2>📍 ঢাকা বিভাগ → টাঙ্গাইল জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করেন:</p><div id="tangailUpazila"></div><div id="tangailUnion" style="margin-top:12px"></div></div>
  <div class="box" id="narayanganj"><h2>📍 ঢাকা বিভাগ → নারায়ণগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="narayanganjUpazila"></div><div id="narayanganjUnion"></div></div>
@@ -301,7 +300,7 @@ let boxes=[...new Set(ups.map(e=>e.closest('.box')).filter(Boolean))];
 if(!boxes.length)return;
 let holder=document.createElement('div');holder.className='box';
 holder.innerHTML='<h2>📍 জেলা বেছে নিন</h2><p>জেলায় ক্লিক করলেই উপজেলা খুলবো</p>';
-document.querySelector('#dhaka-div .districts').remove();document.getElementById('dhaka-div').appendChild(holder);
+document.querySelector('#dhaka-div .districts').remove();document.querySelector('#dhaka-div .empty').remove();document.getElementById('dhaka-div').
 boxes.forEach(b=>{
 let title=(b.querySelector('h2,h3')||{}).textContent||'জেলা';
 let btn=document.createElement('button');btn.textContent=title.trim();
