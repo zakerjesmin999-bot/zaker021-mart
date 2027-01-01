@@ -294,5 +294,20 @@ window.open('https://wa.me/88'+v('fPhone')+'?text='+encodeURIComponent(msg));
 document.getElementById('ads').prepend(d);
 alert('বিজ্ঞাপন পোস্ট হইছে!');
 }
+</script><script>
+(function(){
+let ups=[...document.querySelectorAll('[id$="Upazila"]')];
+let boxes=[...new Set(ups.map(e=>e.closest('.box')).filter(Boolean))];
+if(!boxes.length)return;
+let holder=document.createElement('div');holder.className='box';
+holder.innerHTML='<h2>📍 জেলা বেছে নিন</h2><p>জেলায় ক্লিক করলেই উপজেলা খুলবো</p>';
+boxes[0].before(holder);
+boxes.forEach(b=>{
+let title=(b.querySelector('h2,h3')||{}).textContent||'জেলা';
+let btn=document.createElement('button');btn.textContent=title.trim();
+btn.onclick=function(){boxes.forEach(x=>x.style.display='none');b.style.display='block';b.scrollIntoView({behavior:'smooth'})};
+holder.appendChild(btn);b.style.display='none';
+});
+})();
 </script></body>
 </html>
