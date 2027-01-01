@@ -78,6 +78,7 @@ footer{text-align:center;padding:20px;font-size:14px;color:#555;line-height:1.7}
  <div class="box" id="tangail"><h2>📍 ঢাকা বিভাগ → টাঙ্গাইল জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করেন:</p><div id="tangailUpazila"></div><div id="tangailUnion" style="margin-top:12px"></div></div>
  <div class="box" id="narayanganj"><h2>📍 ঢাকা বিভাগ → নারায়ণগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="narayanganjUpazila"></div><div id="narayanganjUnion"></div></div>
  <div class="box" id="munshiganj"><h2>📍 ঢাকা বিভাগ → মুন্সীগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="munshiganjUpazila"></div><div id="munshiganjUnion"></div></div>
+ <div class="box" id="manikganj"><h2>📍 ঢাকা বিভাগ → মানিকগঞ্জ জেলা</h2><p>আপনার উপজেলা/থানায় ক্লিক করুন:</p><div id="manikganjUpazila"></div><div id="manikganjUnion"></div></div>
 <script>
 const tangailData={
 "টাঙ্গাইল সদর":["টাঙ্গাইল পৌরসভা","বাঘিল","দাইন্যা","গালা","ঘারিন্দা","হুগড়া","করটিয়া","কাতুলী","কাকুয়া","মগড়া","মাহমুদনগর","পোড়াবাড়ী","ছিলিমপুর"],
@@ -104,7 +105,15 @@ const munshiganjData={
 "লৌহজং":["লৌহজং সদর","মেদিনীমন্ডল","কুমারভোগ","হলদিয়া","কনকসার","লৌহজং-তেওটিয়া","বেজগাঁও","বৌলতলী","খিদিরপাড়া","গাঁওদিয়া","কলমা"],
 "টঙ্গীবাড়ী":["টঙ্গীবাড়ী সদর","রংমেহার","পাঁচগাঁও","কাঠাদিয়া-শিমুলিয়া","সোনারং-টঙ্গীবাড়ী","বেতকা","আব্দুল্লাপুর","যশলং","কামারখাড়া","দিঘিরপাড়","হাসাইল-বানারী","আউটশাহী","আড়িয়ল","বালিগাঁও","ধীপুর"],
 "গজারিয়া":["গজারিয়া সদর","গজারিয়া","হোসেন্দী","বালুয়াকান্দি","টেংগারচর","ভবেরচর","বাউশিয়া","গুয়াগাছিয়া","ইমামপুর"]
-};function makeDistrict(data,district,upId,unionId){
+const manikganjData={
+"মানিকগঞ্জ সদর":["মানিকগঞ্জ পৌরসভা","আটিগ্রাম","কৃষ্ণপুর","গড়পাড়া","জাগীর","দীঘি","নবগ্রাম","পুটাইল","বেতিলা-মিতরা","ভাড়ারিয়া","হাটিপাড়া"],
+"সিংগাইর":["সিংগাইর পৌরসভা","বায়রা","তালেবপুর","সিংগাইর","বলধারা","জামশা","চারিগ্রাম","শায়েস্তা","জয়মন্টপ","ধল্লা","জামির্তা","চান্দহর"],
+"শিবালয়":["শিবালয় সদর","উলাইল","তেওতা","শিবালয়","মহাদেবপুর","আরুয়া","উথলী","শিমুলিয়া"],
+"সাটুরিয়া":["সাটুরিয়া সদর","সাটুরিয়া","বালিয়াটি","বরাইদ","দড়গ্রাম","দিঘুলিয়া","ধানকোড়া","ফুকুরহাটি","হরগজ","তিল্লী"],
+"ঘিওর":["ঘিওর সদর","ঘিওর","নালী","পয়লা","বড়টিয়া","বানিয়াজুড়ি","বালিয়াখোড়া","সিংজুড়ি"],
+"দৌলতপুর":["দৌলতপুর সদর","চকমিরপুর","কলিয়া","বাচামারা","বাঘুটিয়া","জিয়নপুর","খলসী","ধামশ্বর","চরকাটারী"],
+"হরিরামপুর":["হরিরামপুর সদর","চালা","বয়ড়া","কাঞ্চনপুর","ধুলশুড়া","রামকৃষ্ণপুর","আজিমনগর","বলড়া","লেছড়াগঞ্জ","গোপীনাথপুর","সুতালড়ি","গালা","হারুকান্দি","বাল্লা"]
+};};function makeDistrict(data,district,upId,unionId){
  const upDiv=document.getElementById(upId);
  Object.keys(data).forEach(function(up){
   let b=document.createElement('button');
@@ -127,6 +136,7 @@ function unionClick(up,un,district,unionId){
 makeDistrict(tangailData,'টাঙ্গাইল','tangailUpazila','tangailUnion');
 makeDistrict(narayanganjData,'নারায়ণগঞ্জ','narayanganjUpazila','narayanganjUnion');
 makeDistrict(munshiganjData,'মুন্সীগঞ্জ','munshiganjUpazila','munshiganjUnion');
+ makeDistrict(manikganjData,'মানিকগঞ্জ','manikganjUpazila','manikganjUnion');
 </script>
  <div class="box" id="chattogram"><h2>📍 চট্টগ্রাম বিভাগ</h2><p class="districts">চট্টগ্রাম, কক্সবাজার, কুমিল্লা, ফেনী, ব্রাহ্মণবাড়িয়া, রাঙ্গামাটি, নোয়াখালী, চাঁদপুর, লক্ষ্মীপুর, খাগড়াছড়ি, বান্দরবান</p>
 <div style="background:#fff8ec;border:2px solid #f5a623;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 2px 10px #ddd;">
