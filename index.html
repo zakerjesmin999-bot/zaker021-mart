@@ -265,5 +265,34 @@ function confirmDelivery(){
 সূতী পূর্বপাড়া, গোপালপুর, টাঙ্গাইল, ঢাকা, বাংলাদেশ<br>
 এখানে কোনো পাসওয়ার্ড চাওয়া হয় না। অগ্রিম টাকা পাঠানোর আগে ফোনে কথা বলে নিশ্চিত হোন।
 </footer>
-</body>
+<div class="box"><h2>📢 দোকানের বিজ্ঞাপন</h2><button onclick="document.getElementById('adForm').style.display='block'">➕ আপনার দোকানের বিজ্ঞাপন দিন</button><div id="adForm" style="display:none;text-align:left">
+<p>জেলা / উপজেলা / ইউনিয়ন:<br><input id="fArea" placeholder="যেমন: কিশোরগঞ্জ, ভৈরব, আগানগর" style="width:95%"></p>
+<p>দোকানের নাম:<br><input id="fShop" style="width:95%"></p>
+<p>দোকানের মালিকের নাম:<br><input id="fOwner" style="width:95%"></p>
+<p>দোকানের সামনে সাইনবোর্ডসহ ছবি:<br><input type="file" accept="image/*" onchange="prev(this,'pShop')"><br><img id="pShop" style="max-width:100%"></p>
+<p>ফোন / WhatsApp নম্বর:<br><input id="fPhone" placeholder="01XXXXXXXXX" style="width:95%"></p>
+<p>গ্রাম ও ঠিকানা:<br><input id="fVillage" style="width:95%"></p>
+<p>পণ্যের নাম:<br><input id="fProduct" style="width:95%"></p>
+<p>পরিমাণ:<br><input id="fQty" placeholder="যেমন: ৫ কেজি / ১০ পিস" style="width:95%"></p>
+<p>দাম (টাকা):<br><input id="fPrice" type="number" style="width:95%"></p>
+<p>পণ্যের ছবি:<br><input type="file" accept="image/*" onchange="prev(this,'pProduct')"><br><img id="pProduct" style="max-width:100%"></p>
+<button onclick="postAd()">✅ পোস্ট করুন</button>
+</div><div id="ads"></div></div>
+<script>
+function prev(i,id){if(i.files[0])document.getElementById(id).src=URL.createObjectURL(i.files[0])}
+function v(id){return document.getElementById(id).value}
+function postAd(){
+let code=Math.floor(1000+Math.random()*9000);
+let text=v('fShop')+' | '+v('fProduct')+' | দাম: '+v('fPrice')+' টাকা | '+v('fArea')+' | ফোন: '+v('fPhone');
+let d=document.createElement('div');d.className='box';
+d.innerHTML='<h3>'+v('fShop')+'</h3><p>মালিক: '+v('fOwner')+'<br>এলাকা: '+v('fArea')+'<br>গ্রাম: '+v('fVillage')+'<br>ফোন/WhatsApp: '+v('fPhone')+'</p><img src="'+document.getElementById('pShop').src+'" style="max-width:100%"><h4>'+v('fProduct')+'</h4><p>পরিমাণ: '+v('fQty')+'<br>দাম: '+v('fPrice')+' টাকা</p><img src="'+document.getElementById('pProduct').src+'" style="max-width:100%"><br><a class="btn" target="_blank" href="https://wa.me/?text='+encodeURIComponent(text+' '+location.href)+'">🔗 শেয়ার করুন</a><h4>🛒 অর্ডার করুন</h4><p>কাস্টমারের নাম:<br><input class="oName" style="width:95%"></p><p>ঠিকানা:<br><input class="oAddr" style="width:95%"></p><p>ফোন নম্বর:<br><input class="oPhone" style="width:95%"></p><p>কনফার্ম কোড: <b>'+code+'</b><br><input class="oCode" placeholder="উপরের কোডটা লিখুন" style="width:95%"></p><button>✅ অর্ডার কনফার্ম করুন</button>';
+d.querySelector('button').onclick=function(){
+if(d.querySelector('.oCode').value!=code){alert('কনফার্ম কোড মিলে নাই');return}
+let msg='অর্ডার: '+text+' | কাস্টমার: '+d.querySelector('.oName').value+' | ঠিকানা: '+d.querySelector('.oAddr').value+' | ফোন: '+d.querySelector('.oPhone').value;
+window.open('https://wa.me/88'+v('fPhone')+'?text='+encodeURIComponent(msg));
+};
+document.getElementById('ads').prepend(d);
+alert('বিজ্ঞাপন পোস্ট হইছে!');
+}
+</script></body>
 </html>
